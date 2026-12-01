@@ -1,19 +1,9 @@
 {% extends 'main.html' %}
 {% block content %}
-    <div class="row"  style="margin-bottom: 477px;">
-        <div class="col-md-3"></div>
-        <div class="col-md-6">
-            {% if pred == 1 %}
-                <div class="card card-body alert alert-danger"><center>This cell is an Infected Malerial Cell.</center></div>
-            {% else %}
-                <div class="card card-body alert alert-success"><center>This cell is not Infected.</center></div>
-            {% endif %}
-            <div class="row">
-                <div class="col-md-4"></div>
-                <div class="col-md-4"><a href="{{ url_for('home') }}" class="btn btn-block btn-primary">Back to Home</a></div>
-                <div class="col-md-4"></div>
-            </div>
-        </div>
-        <div class="col-md-3"></div>
-    </div>
+<div class="container py-4">
+  <h2>Experimental model output</h2>
+  <p>Predicted class: {{ pred }}</p>
+  <div class="alert alert-warning">Educational demonstration only. This model is not clinically validated. Its output cannot establish or rule out a disease. Consult a qualified healthcare professional for medical advice.</div>
+  <a href="{{ url_for('home') }}" class="btn btn-primary">Back to Home</a>
+</div>
 {% endblock %}
